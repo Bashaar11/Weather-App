@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>weatherio</title>
+
+    <!--==================== Favicon ====================-->
+    <link rel="icon" type="image/png" sizes="256x256" href="Assets/weather__1___1_-removebg-preview.png">
+
+    <!--==================== Bootstrap ====================-->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+
+    <!--==================== CSS ====================-->
+    <link rel="stylesheet" href="style.css">
+
+    <!--==================== UNICONS ====================-->
+    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css">
+
+    <!--==================== Remixicon ====================-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.0.1/remixicon.css">
+
+    <!--==================== Fontawesome ====================-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!--==================== Google Fonts ====================-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!--------------------------------------- LOADING OVERLAY ------------------------------------>
+
+    <div class="overlay" style="display: none;" id="loader">
+        <div class="bg"></div>
+        <div class="box">
+            <div class="spinner center mb-5">
+                <div class="spinner-blade"></div>
+                <div class="spinner-blade"></div>
+                <div class="spinner-blade"></div>
+                <div class="spinner-blade"></div>
+                <div class="spinner-blade"></div>
+                <div class="spinner-blade"></div>
+                <div class="spinner-blade"></div>
+                <div class="spinner-blade"></div>
+                <div class="spinner-blade"></div>
+                <div class="spinner-blade"></div>
+                <div class="spinner-blade"></div>
+                <div class="spinner-blade"></div>
+            </div>
+            <span class="mt-5">Wait Few Moments ...</span>
+        </div>
+    </div>
+
+    <!--------------------------------------- NAVBAR ------------------------------------>
+    <header>
+        <nav class="d-flex justify-content-around align-items-center px-5">
+            <ul class="d-flex justify-content-between align-items-baseline w-100 mb-0 pt-4">
+                <li>
+                    <!-- LOGO -->
+
+                    <h3 class="logo-name">
+                        weatherio
+                    </h3>
+
+                </li>
+
+                <li class="list-item2">
+                    <!-- Searchbar -->
+
+                    <div class="searchBox">
+
+                        <form action="" id="search">
+                            <input class="searchInput city-input" type="text" id="query" name=""
+                                placeholder="Search city.." autocomplete="off">
+                            <button class="searchButton search-button" href="#" type="submit">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                            </button>
+                        </form>
+
+                    </div>
+
+                </li>
+
+                <li>
+                    <!-- Location Button -->
+
+                    <button class="location-button location-btn d-flex justify-content-around align-items-center px-4 ">
+                        <i class="fa-solid fa-location-crosshairs location-icon"></i>
+                        <span class="location-button-text ps-3" id="location-button">Current Location</span>
+                    </button>
+                </li>
+            </ul>
+
+        </nav>
+        <!--------------------------------------- End OF NAV ------------------------------------>
+    </header>
+
+    <!--------------------------------------- MAIN ------------------------------------>
+
+    <!--------------------------------------- LEFT SECTION ------------------------------------>
+
+    <main class="container-fluid d-flex justify-content-between">
+
+        <div class="row left-section d-flex flex-column justify-content-between align-items-baseline ms-4">
+
+            <div
+                class="col-lg-3 col-md-12 col-sm-12 current-condition current-weather d-flex flex-column justify-content-start align-items-start">
+
+                <div class="details">
+                    <h4 class="now">Now</h4>
+
+                    <div class="current-temp-and-current-icon d-flex justify-content-between align-items-center">
+                        <h1 class="current-temp mt-2 d-inline d-flex" id="temp">0°C</h1>
+
+                        <iframe class="iframe" src='' frameborder='0' width='100%' height='100%'></iframe>
+
+                    </div>
+
+                    <div class="watermark-remover"></div>
+
+                    <h6 class="condition mt-2">--</h6>
+
+                    <div class="current-condition-divider mt-2"></div>
+
+                    <div class="date d-flex align-items-center mt-2">
+                        <i class="ri-calendar-2-line date-icon"></i>
+                        <span class="date-text ps-2" id="date-time">--</span>
+                    </div>
+
+                    <div class="location d-flex align-items-center mt-2">
+                        <i class="uil uil-map-marker location-icon"></i>
+                        <span class="location-text ps-2" id="location">Earth</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="col ps-0 weekly-col">
+                <h4 class="weekly-heading my-4 heading">Weekly Forecast</h4>
+
+                <div class="weekly">
+
+                    <ul id="weather-cards" class="weather-cards">
+
+                        <li>
+                            <div class="weekly-icon-and-temp">
+                                <h4 class="weekly-temp">28°C</h4>
+                            </div>
+
+                            <span class="weekly-date">2 Mar</span>
+
+                            <span class="weekly-day">Saturday</span>
+                        </li>
+
+                        <li>
+                            <div class="weekly-icon-and-temp">
+                                <h4 class="weekly-temp">28°C</h4>
+                            </div>
+
+                            <span class="weekly-date">2 Mar</span>
+
+                            <span class="weekly-day">Sunday</span>
+                        </li>
+
+                        <li>
+                            <div class="weekly-icon-and-temp">
+                                <h4 class="weekly-temp">28°C</h4>
+                            </div>
+
+                            <span class="weekly-date">2 Mar</span>
+
+                            <span class="weekly-day">Monday</span>
+                        </li>
+
+                        <li>
+                            <div class="weekly-icon-and-temp">
+                                <h4 class="weekly-temp">28°C</h4>
+                            </div>
+
+                            <span class="weekly-date">2 Mar</span>
+
+                            <span class="weekly-day">Tuesday</span>
+                        </li>
+
+                        <li>
+                            <div class="weekly-icon-and-temp">
+                                <h4 class="weekly-temp">28°C</h4>
+                            </div>
+
+                            <span class="weekly-date">2 Mar</span>
+
+                            <span class="weekly-day">Wednesday</span>
+                        </li>
+
+                    </ul>
+
+                </div>
+            </div>
+
+
+        </div>
+
+        <!--------------------------------------- RIGHT SECTION ------------------------------------>
+
+
+        <div class="col-lg-9 col-md-12 col-sm-12 right-section mt-5 container-fluid todays-highlights-container">
+
+            <!-- Todays Highlights -->
+
+            <div class="todays-highlights mt-2">
+                <h4 class="heading my-4">Todays Highlights</h4>
+                <div class="d-flex flex-column justify-content-around align-items-center">
+
+                    <!-- First row of right section -->
+
+                    <div
+                        class="d-flex justify-content-around align-items-center my-3 w-100 todays-highlights-details first-row">
+
+                        <!-- Humidity -->
+
+                        <div
+                            class="air-quality-container ms-0 d-flex flex-column justify-content-around align-items-center right-section-boxes mx-3">
+                            <div
+                                class="air-quality-heading-and-condition-container mt-2 d-flex justify-content-between align-items-center">
+                                <h6 class="sub-heading">Humidity</h6>
+                                <span class="humidity-condition humidity-status">Low</span>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center w-100">
+                                <i class="uil uil-tear wind-icon"></i>
+                                <h2 class="humidity m-4 me-0 d-inline" id="humidity"></h2>
+                            </div>
+                        </div>
+
+                        <!-- Wind Speed -->
+
+                        <div
+                            class="air-quality-container ms-0 d-flex flex-column justify-content-around align-items-center right-section-boxes">
+                            <div
+                                class="air-quality-heading-and-condition-container mt-2 d-flex justify-content-between align-items-center">
+                                <h6 class="sub-heading">Wind Speed</h6>
+                                <span class="wind-speed-condition humidity-status">Low</span>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center w-100">
+                                <i class="uil uil-wind wind-icon"></i>
+                                <h2 class="wind-speed m-4 me-0 d-inline" id="windSpeed"></h2> <!-- Placeholder -->
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Second row of right section -->
+
+                    <div class="d-flex justify-content-between align-items-center w-100 second-row">
+
+                        <!-- Sunrise -->
+
+                        <div
+                            class="sunrise-and-sunset-container me-3 d-flex flex-column justify-content-around align-items-center right-section-boxes">
+
+                            <div
+                                class="sunrise-and-sunset-heading-and-condition-container w-100 mt-2 d-flex justify-content-between align-items-start">
+                                <h6 class="sub-heading">Sunrise</h6>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="sunrise-box d-flex justify-content-evenly align-items-center">
+                                    <i class="uil uil-sun sun-icon"></i>
+                                    <div class="sunrise-heading-and-time d-flex flex-column mt-3">
+                                        <h2 class="sunrise mb-4 d-inline sunrise" id="sunrise"></h2>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sunset -->
+
+                        <div
+                            class="sunrise-and-sunset-container me-0 d-flex flex-column justify-content-around align-items-center right-section-boxes">
+
+                            <div
+                                class="sunrise-and-sunset-heading-and-condition-container w-100 mt-2 d-flex justify-content-between align-items-start">
+                                <h6 class="sub-heading">Sunset</h6>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="sunrise-box d-flex justify-content-evenly align-items-center">
+                                    <i class="uil uil-moon sun-icon"></i>
+                                    <div class="sunrise-heading-and-time d-flex flex-column mt-3">
+                                        <h2 class="sunrise mb-4 d-inline sunset" id="sunset"></h2>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- Links -->
+
+                    <div class="links d-flex justify-content-between align-items-center w-100">
+                        <a href="rating.html" target="_blank">Rate this Web</a>
+                        <span>Made with ❤️ by <a href="https://bashaar-portfolio.surge.sh/"
+                                target="_blank">Bashaar</a></span>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+
+        <!--------------------------------------- END OF RIGHT SECTION ------------------------------------>
+
+    </main>
+
+    <!--------------------------------------- FOOTER ------------------------------------>
+    <footer class="d-flex justify-content-center align-items-center py-4">
+        <p>© All Rights Reserved <b>Bashaar</b></p>
+    </footer>
+
+</body>
+<script src="script.js"></script>
+
+</html>
